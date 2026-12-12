@@ -3,7 +3,7 @@
 [![Build Status](https://github.com/Zeffuro/fakegaming-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/Zeffuro/fakegaming-bot/actions)
 [![codecov](https://codecov.io/gh/Zeffuro/fakegaming-bot/branch/main/graph/badge.svg)](https://codecov.io/gh/Zeffuro/fakegaming-bot)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPLv3-blue.svg)](LICENSE)
-[![Node.js Version](https://img.shields.io/badge/node-%3E=22.12.0-brightgreen)](https://nodejs.org/)
+[![Node.js Version](https://img.shields.io/badge/node-26.15.0-brightgreen)](https://nodejs.org/)
 [![ESLint](https://img.shields.io/badge/code_style-eslint-blue.svg)](https://eslint.org/)
 [![Vitest](https://img.shields.io/badge/tested_with-vitest-6E9F18.svg?logo=vitest)](https://vitest.dev/)
 [![Last Commit](https://img.shields.io/github/last-commit/Zeffuro/fakegaming-bot)](https://github.com/Zeffuro/fakegaming-bot/commits)
@@ -172,7 +172,7 @@ This repository uses **[pnpm workspaces](https://pnpm.io/workspaces)** to manage
 
 ### Prerequisites
 
-- Node.js (v22.12+ recommended)
+- Node.js 26.15.0 LTS (used by CI and Docker)
 - **pnpm** (install with `npm install -g pnpm` or see [pnpm installation](https://pnpm.io/installation))
 - (Optional) Docker & Docker Compose for containerized development/production
 

@@ -171,7 +171,7 @@ router.post('/', validateBody(userNoteCreateRequestSchema), async (req, res) => 
  *         description: Linked task deleted or active task capacity reached
  */
 router.post('/:id/task', validateParams(noteIdParamSchema), validateBody(noteTaskBodySchema), async (req, res) => {
-    const discordId = getAuthenticatedDiscordId(req as AuthenticatedRequest);
+    const discordId = getAuthenticatedDiscordId(req as AuthenticatedRequest<typeof req.params>);
     const { id } = req.params as z.infer<typeof noteIdParamSchema>;
     const body = req.body as z.infer<typeof noteTaskBodySchema>;
     try {
@@ -213,7 +213,7 @@ router.post('/:id/task', validateParams(noteIdParamSchema), validateBody(noteTas
  *         $ref: '#/components/responses/NotFound'
  */
 router.get('/:id', validateParams(noteIdParamSchema), async (req, res) => {
-    const discordId = getAuthenticatedDiscordId(req as AuthenticatedRequest);
+    const discordId = getAuthenticatedDiscordId(req as AuthenticatedRequest<typeof req.params>);
     const { id } = req.params as z.infer<typeof noteIdParamSchema>;
     const note = await getConfigManager().userNoteManager.getForUser(id, discordId);
     if (!note) {
@@ -250,8 +250,8 @@ router.get('/:id', validateParams(noteIdParamSchema), async (req, res) => {
  *         $ref: '#/components/responses/NotFound'
  */
 router.put('/:id', validateParams(noteIdParamSchema), validateBody(userNoteUpdateRequestSchema), async (req, res) => {
-    const discordId = getAuthenticatedDiscordId(req as AuthenticatedRequest);
-    const locale = await resolveNoteLocale(req as AuthenticatedRequest, discordId);
+    const discordId = getAuthenticatedDiscordId(req as AuthenticatedRequest<typeof req.params>);
+    const locale = await resolveNoteLocale(req as AuthenticatedRequest<typeof req.params>, discordId);
     const { id } = req.params as z.infer<typeof noteIdParamSchema>;
     const note = await getConfigManager().userNoteManager.updateForUser(id, discordId, {
         ...(req.body as z.infer<typeof userNoteUpdateRequestSchema>),
@@ -285,7 +285,7 @@ router.put('/:id', validateParams(noteIdParamSchema), validateBody(userNoteUpdat
  *         $ref: '#/components/responses/NotFound'
  */
 router.delete('/:id', validateParams(noteIdParamSchema), async (req, res) => {
-    const discordId = getAuthenticatedDiscordId(req as AuthenticatedRequest);
+    const discordId = getAuthenticatedDiscordId(req as AuthenticatedRequest<typeof req.params>);
     const { id } = req.params as z.infer<typeof noteIdParamSchema>;
     const deleted = await getConfigManager().userNoteManager.removeForUser(id, discordId);
     if (!deleted) {

@@ -50,7 +50,7 @@ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL
    pnpm install
    ```
 
-3. Check Node.js version (need v22+):
+3. Check your Node.js version against the CI and Docker version (26.15.0).
    ```bash
    node --version
    ```

@@ -569,7 +569,7 @@ router.patch('/:id', jwtAuth, validateParams(idParamSchema), validateBody(paused
     const body = req.body as z.infer<typeof pausedStateRequestSchema>;
     const manager = getConfigManager().animeManager.subscriptions;
     const subscription = await manager.findByPkPlain(id);
-    const hasAccess = await ensureAnimeSubscriptionAccess(req as AuthenticatedRequest, res, subscription);
+    const hasAccess = await ensureAnimeSubscriptionAccess(req as AuthenticatedRequest<typeof req.params>, res, subscription);
     if (!hasAccess) return;
 
     await manager.setPaused(id, body.paused);
@@ -620,7 +620,7 @@ router.patch('/:id', jwtAuth, validateParams(idParamSchema), validateBody(paused
 router.delete('/:id', jwtAuth, validateParams(idParamSchema), async (req, res) => {
     const id = String(req.params.id);
     const subscription = await getConfigManager().animeManager.subscriptions.findByPkPlain(Number(id));
-    const hasAccess = await ensureAnimeSubscriptionAccess(req as AuthenticatedRequest, res, subscription);
+    const hasAccess = await ensureAnimeSubscriptionAccess(req as AuthenticatedRequest<typeof req.params>, res, subscription);
     if (!hasAccess) return;
     await getConfigManager().animeManager.subscriptions.removeByPk(Number(id));
     await recordAuditEvent(req, {

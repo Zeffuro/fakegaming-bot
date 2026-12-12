@@ -54,7 +54,7 @@ router.get('/', validateQuery(z.object({}).strict()), async (req, res) => {
     res.json({ active, completed, timezone: settings?.timezone?.trim() || 'UTC' });
 });
 router.patch('/:id', validateParams(z.object({ id: z.string().uuid() }).strict()), validateBody(editSchema), async (req, res) => {
-    const userId = (req as AuthenticatedRequest).user.discordId;
+    const userId = (req as AuthenticatedRequest<typeof req.params>).user.discordId;
     const body = req.body as z.infer<typeof editSchema>;
     const { id } = req.params as { id: string };
     try {

@@ -5,6 +5,6 @@ export interface AuthUser {
   username: string;
 }
 
-export interface AuthenticatedRequest extends Request {
+export interface AuthenticatedRequest<Params = Request['params']> extends Request<Params> {
   user: AuthUser;
 }

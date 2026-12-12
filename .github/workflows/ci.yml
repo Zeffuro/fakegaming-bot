@@ -36,11 +36,16 @@ jobs:
         run: pnpm run ci:check-env
         continue-on-error: true
 
+      - name: Verify dashboard preparation before common is built
+        run: pnpm --filter @zeffuro/fakegaming-bot-dashboard run prepare
+
       - name: Build all packages (orchestrated)
         run: pnpm run build
 
       - name: Validate generated docs
-        run: pnpm run check:docs
+        run: |
+          pnpm run check:docs
+          git diff --exit-code -- packages/api/openapi.json packages/common/types/api.d.ts
 
       - name: Lint
         run: pnpm run lint

@@ -1,5 +1,5 @@
 name: 'Setup Node.js, pnpm, and Install Dependencies'
-description: 'Sets up Node.js, enables pnpm via Corepack, caches dependencies, and installs with native module support'
+description: 'Sets up Node.js, installs pnpm, caches dependencies, and installs with native module support'
 
 inputs:
   install-deps:
@@ -17,11 +17,11 @@ runs:
     - name: Set up Node.js
       uses: actions/setup-node@v7
       with:
-        node-version: '22.23.5'
+        node-version: '26.15.0'
 
-    - name: Enable Corepack and install pnpm
+    - name: Install pnpm
       shell: bash
-      run: corepack enable && corepack prepare pnpm@12.21.0 --activate
+      run: npm install --global pnpm@12.29.0
 
     - name: Determine pnpm store path
       id: pnpm-store

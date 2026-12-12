@@ -234,7 +234,7 @@ router.post('/', validateBody(userReminderCreateRequestSchema), async (req, res)
  *         $ref: '#/components/responses/NotFound'
  */
 router.get('/:id', validateParams(reminderIdParamSchema), async (req, res) => {
-    const userId = getAuthenticatedDiscordId(req as AuthenticatedRequest);
+    const userId = getAuthenticatedDiscordId(req as AuthenticatedRequest<typeof req.params>);
     const { id } = req.params as z.infer<typeof reminderIdParamSchema>;
     const reminder = await getConfigManager().reminderManager.getForUser(id, userId) as unknown as ReminderRecord | null;
     if (!reminder) {
@@ -273,7 +273,7 @@ router.get('/:id', validateParams(reminderIdParamSchema), async (req, res) => {
  *         $ref: '#/components/responses/NotFound'
  */
 router.patch('/:id/snooze', validateParams(reminderIdParamSchema), validateBody(userReminderSnoozeRequestSchema), async (req, res) => {
-    const userId = getAuthenticatedDiscordId(req as AuthenticatedRequest);
+    const userId = getAuthenticatedDiscordId(req as AuthenticatedRequest<typeof req.params>);
     const { id } = req.params as z.infer<typeof reminderIdParamSchema>;
     const body = req.body as z.infer<typeof userReminderSnoozeRequestSchema>;
     const timestamp = getDueTimestamp(body.timespan);
@@ -329,7 +329,7 @@ router.patch('/:id/snooze', validateParams(reminderIdParamSchema), validateBody(
  *         $ref: '#/components/responses/NotFound'
  */
 router.patch('/:id/paused', validateParams(reminderIdParamSchema), validateBody(pausedStateRequestSchema), async (req, res) => {
-    const userId = getAuthenticatedDiscordId(req as AuthenticatedRequest);
+    const userId = getAuthenticatedDiscordId(req as AuthenticatedRequest<typeof req.params>);
     const { id } = req.params as z.infer<typeof reminderIdParamSchema>;
     const body = req.body as z.infer<typeof pausedStateRequestSchema>;
     const existing = await getConfigManager().reminderManager.getForUser(id, userId) as unknown as ReminderRecord | null;
@@ -384,7 +384,7 @@ router.patch('/:id/paused', validateParams(reminderIdParamSchema), validateBody(
  *         $ref: '#/components/responses/NotFound'
  */
 router.delete('/:id', validateParams(reminderIdParamSchema), async (req, res) => {
-    const userId = getAuthenticatedDiscordId(req as AuthenticatedRequest);
+    const userId = getAuthenticatedDiscordId(req as AuthenticatedRequest<typeof req.params>);
     const { id } = req.params as z.infer<typeof reminderIdParamSchema>;
     const deleted = await getConfigManager().reminderManager.removeForUser(id, userId);
     if (!deleted) {

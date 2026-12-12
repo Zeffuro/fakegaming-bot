@@ -13,7 +13,6 @@ export async function runMigrations(sequelize: Sequelize) {
         glob: path.posix.join(MIGRATIONS_ROOT.replace(/\\/g, '/'), '*.{ts,js}')
     };
 
-    // Use custom resolve only in test mode (for ts-node/jest)
     if (process.env.NODE_ENV === 'test') {
         migrationsConfig.resolve = ({name, path: migrationPath, context}: any) => {
             if (!migrationPath) throw new Error(`Migration path is undefined for migration "${name}"`);

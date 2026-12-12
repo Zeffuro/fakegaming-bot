@@ -4,6 +4,10 @@ This document explains the TypeScript compiler options and ESLint rules used in 
 
 ## TypeScript Configuration
 
+Builds and type checks use TypeScript 7. The root and common packages install it as
+`typescript7` so `tsc` runs the native compiler while ESLint and the OpenAPI contract
+test can import the TypeScript 6 API. The OpenAPI generator uses its own TypeScript 5 dependency.
+
 ### Root Configuration (`tsconfig.json`)
 
 ```jsonc

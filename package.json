@@ -3,31 +3,32 @@
   "private": true,
   "type": "module",
   "devDependencies": {
-    "@next/eslint-plugin-next": "^16.4.6",
+    "@next/eslint-plugin-next": "^16.5.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "@types/node-fetch": "^2.6.13",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/supertest": "^7.2.1",
     "@types/swagger-jsdoc": "^6.0.4",
     "@types/swagger-ui-express": "^4.1.8",
-    "@typescript-eslint/eslint-plugin": "^8.73.0",
-    "@typescript-eslint/parser": "^8.73.0",
-    "canvas": "^3.2.3",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "canvas": "^3.2.5",
     "dotenv-cli": "^11.1.0",
-    "eslint": "^10.15.0",
-    "glob": "^14.0.6",
-    "globals": "^17.14.0",
+    "eslint": "^10.16.0",
+    "glob": "^15.0.3",
+    "globals": "^17.15.0",
     "jscpd": "^5.4.3",
     "jsonwebtoken": "^9.0.3",
-    "node-gyp": "13.1.0",
+    "node-gyp": "13.2.0",
     "openapi-typescript": "^7.13.0",
     "rimraf": "^6.1.4",
     "supertest": "^7.3.2",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript7": "npm:typescript@^7.0.2"
   },
   "scripts": {
     "build": "pnpm --filter @zeffuro/fakegaming-common run build && pnpm --filter @zeffuro/fakegaming-bot-api run build && tsx scripts/generate-api-types.ts && pnpm --filter @zeffuro/fakegaming-bot run build && pnpm --filter @zeffuro/fakegaming-bot-dashboard run build",
@@ -71,7 +72,7 @@
     "cross-env": "^10.1.0",
     "pg": "^8.23.1",
     "pg-hstore": "^2.3.4",
-    "ts-node": "^10.9.2"
+    "sequelize": "^6.37.8"
   },
-  "packageManager": "pnpm@12.21.0"
+  "packageManager": "pnpm@12.29.0"
 }

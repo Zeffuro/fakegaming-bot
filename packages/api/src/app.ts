@@ -8,7 +8,7 @@ import { PROJECT_ROOT, getSequelize, getLogger, NotFoundError } from '@zeffuro/f
 import { jwtAuth } from './middleware/auth.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { fileURLToPath } from 'url';
-import { readFileSync } from 'fs';
+import { globSync, readFileSync } from 'fs';
 import { rateLimit } from './middleware/rateLimit.js';
 import { enforceCsrfOnce } from './middleware/csrf.js';
 import type { Request, Response, NextFunction } from 'express';
@@ -157,7 +157,10 @@ if (isProd) {
             },
             security: [{ bearerAuth: [] }],
         },
-        apis: [path.join(PROJECT_ROOT, 'packages/api/src/routes/**/*.ts').split(path.sep).join('/')], // only in dev
+        // Keep generated path and schema order independent of glob traversal.
+        apis: globSync('packages/api/src/routes/**/*.ts', { cwd: PROJECT_ROOT })
+            .sort((a, b) => b.localeCompare(a, 'en'))
+            .map(file => path.join(PROJECT_ROOT, file).split(path.sep).join('/')),
     } as const;
     swaggerSpec = swaggerJsdoc(swaggerOptions);
 }
